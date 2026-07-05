@@ -1,0 +1,177 @@
+:root {
+  color: #f6f7fb;
+  background: #101820;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  width: 100vw;
+  height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(25, 151, 135, 0.24), transparent 28rem),
+    linear-gradient(135deg, #101820 0%, #172334 46%, #1e1f27 100%);
+}
+
+.playerSurface {
+  display: grid;
+  min-width: 0;
+  padding: 48px;
+  place-items: center;
+}
+
+.playerFrame {
+  position: relative;
+  width: min(100%, 1280px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #030508;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4);
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  background: #030508;
+  object-fit: contain;
+}
+
+.nowPlaying {
+  position: absolute;
+  left: 28px;
+  bottom: 26px;
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  max-width: calc(100% - 56px);
+  background: rgba(4, 8, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.nowPlaying span,
+.status,
+.channelList small {
+  color: #aeb8c7;
+  font-size: 0.86rem;
+}
+
+.nowPlaying strong {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: clamp(1.4rem, 2vw, 2.4rem);
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 24px;
+  min-width: 0;
+  padding: 48px 40px;
+  background: rgba(7, 12, 20, 0.72);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand {
+  display: grid;
+  gap: 4px;
+}
+
+.brand span {
+  color: #66dfc7;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brand strong {
+  color: #fff;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.playlistControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.playlistControls input {
+  min-width: 0;
+}
+
+.status {
+  min-height: 1.5rem;
+}
+
+.channelList {
+  min-height: 0;
+  overflow: auto;
+}
+
+.channelList span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channelList small {
+  display: block;
+  margin-top: 4px;
+}
+
+.selectedChannel {
+  outline: 3px solid #66dfc7;
+}
+
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .playerSurface,
+  .rail {
+    padding: 24px;
+  }
+
+  .rail {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
